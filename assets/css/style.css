@@ -1,99 +1,194 @@
 
-/* Universal Reset */
+/* ========================================
+   BRIDGE COLLECTIVE
+   Frontend Mentor - Grid Landing Page
+======================================== */
+
+/* Google Font - Inter */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap');
+
+
+/* ========================================
+   1. CSS VARIABLES
+======================================== */
+
+:root {
+    --white: hsl(0, 0%, 100%);
+
+    --blue-200: hsl(224, 100%, 95%);
+    --blue-400: hsl(220, 100%, 64%);
+    --blue-600: hsl(228, 100%, 60%);
+    --blue-700: hsl(228, 99%, 58%);
+
+    --black-overlay: rgba(0, 0, 0, 0.25);
+
+    --border-color: rgba(255, 255, 255, 0.15);
+    --text-muted: rgba(255, 255, 255, 0.75);
+
+    --header-height: 72px;
+    --footer-height: 73px;
+}
+
+
+/* ========================================
+   2. UNIVERSAL RESET
+======================================== */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-/* Body */
+
+/* ========================================
+   3. BODY
+======================================== */
+
 body {
-    background: hsl(228, 99%, 58%);
-    color: #ffffff;
-    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+
+    background: var(--blue-700);
+    color: var(--white);
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+
+    overflow-x: hidden;
 }
 
-/* Header */
+
+/* ========================================
+   4. HEADER
+======================================== */
+
 .header {
-    height: 72px;
+    height: var(--header-height);
+
     padding: 0 48px;
 
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    border-bottom: 1px solid var(--border-color);
 
     position: relative;
-    z-index: 10;
+    z-index: 30;
 }
 
-/* Logo */
+
+/* Brand Logo */
+
 .brand {
     display: flex;
     align-items: center;
+
     gap: 6px;
+
     font-size: 14px;
+    font-weight: 400;
 }
 
 .logo {
     width: 11px;
     height: 11px;
-    background: white;
+
+    background: var(--white);
     border-radius: 50%;
 }
 
-/* Menu Checkbox */
+
+/* ========================================
+   5. MENU CHECKBOX
+======================================== */
+
 #menu-toggle {
-    display: none;
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    opacity: 0;
+    pointer-events: none;
 }
 
-/* Hamburger */
+
+/* ========================================
+   6. HAMBURGER ICON
+======================================== */
+
 .menu-icon {
     width: 22px;
-    cursor: pointer;
 
     display: flex;
     flex-direction: column;
+
     gap: 6px;
+
+    cursor: pointer;
 }
 
 .menu-icon span {
     width: 100%;
     height: 2px;
-    background: white;
-    transition: 0.3s;
+
+    background: var(--white);
+
+    transition: 0.3s ease;
 }
 
-/* Navigation Panel */
+
+/* Keyboard Focus */
+
+#menu-toggle:focus-visible + .menu-icon {
+    outline: 2px solid var(--white);
+    outline-offset: 6px;
+}
+
+
+/* ========================================
+   7. NAVIGATION PANEL
+======================================== */
+
 .navigation {
     position: fixed;
-    top: 72px;
+
+    top: var(--header-height);
     right: 0;
 
     width: 27.6%;
-    height: calc(100vh - 72px);
+    height: calc(100vh - var(--header-height));
 
-    background: hsl(228, 99%, 58%);
+    background: var(--blue-700);
 
     display: flex;
     flex-direction: column;
+
     align-items: center;
     justify-content: center;
+
     gap: 14px;
 
     transform: translateX(100%);
+
     transition: transform 0.4s ease;
 
     z-index: 20;
 }
 
+
 /* Navigation Links */
+
 .navigation a {
-    color: white;
+    color: var(--white);
+
     text-decoration: none;
+
     font-size: 30px;
-    transition: 0.3s;
+    font-weight: 400;
+
+    transition: opacity 0.3s ease;
 }
 
 .navigation a:hover {
@@ -101,18 +196,35 @@ body {
     text-underline-offset: 5px;
 }
 
-/* Close Button */
-.close-menu {
-    display: none;
-    position: absolute;
-    top: -53px;
-    right: 48px;
-    font-size: 32px;
-    cursor: pointer;
-    line-height: 1;
+.navigation a:focus-visible {
+    outline: 2px solid var(--white);
+    outline-offset: 5px;
 }
 
-/* Open Menu */
+
+/* ========================================
+   8. CLOSE MENU
+======================================== */
+
+.close-menu {
+    display: none;
+
+    position: absolute;
+
+    top: -53px;
+    right: 48px;
+
+    font-size: 32px;
+    line-height: 1;
+
+    cursor: pointer;
+}
+
+
+/* ========================================
+   9. MENU OPEN STATE
+======================================== */
+
 #menu-toggle:checked ~ .navigation {
     transform: translateX(0);
 }
@@ -125,107 +237,177 @@ body {
     display: block;
 }
 
-/* Main Layout */
+
+/* ========================================
+   10. MAIN LAYOUT
+======================================== */
+
 .main-container {
     min-height: calc(100vh - 145px);
 
     display: grid;
+
     grid-template-columns: 45% 55%;
 }
 
-/* Hero Section */
+
+/* ========================================
+   11. HERO SECTION
+======================================== */
+
 .hero {
     display: flex;
     align-items: center;
+
     padding: 48px;
 }
 
 .hero-content {
+    width: 100%;
     max-width: 430px;
 }
 
+
+/* Hero Heading */
+
 .hero h1 {
     font-size: clamp(42px, 4.2vw, 60px);
+
     font-weight: 400;
+
     line-height: 1.08;
+
     margin-bottom: 42px;
 }
 
+
+/* Hero Paragraph */
+
 .hero p {
     font-size: 17px;
+
+    font-weight: 400;
+
     line-height: 1.65;
-    color: rgba(255, 255, 255, 0.8);
+
+    color: var(--text-muted);
 }
 
-/* Statistics Grid */
+
+/* ========================================
+   12. STATISTICS GRID
+======================================== */
+
 .stats {
     display: grid;
+
     grid-template-columns: repeat(2, 1fr);
     grid-template-rows: repeat(2, 1fr);
 }
 
-/* Statistics Card */
+
+/* ========================================
+   13. STATISTICS CARD
+======================================== */
+
 .stat-card {
     padding: 32px;
 
-    border-left: 1px solid rgba(255, 255, 255, 0.15);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    border-left: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
 
     display: flex;
     flex-direction: column;
+
     justify-content: space-between;
 
-    transition: background 0.3s;
+    transition: background 0.3s ease;
 }
+
+
+/* Card Hover */
 
 .stat-card:hover {
     background: rgba(0, 0, 0, 0.08);
 }
 
-/* Card Top */
+
+/* ========================================
+   14. CARD TOP
+======================================== */
+
 .stat-top {
     display: flex;
-    justify-content: space-between;
+
     align-items: center;
+    justify-content: space-between;
 }
+
+
+/* Icons */
 
 .stat-icon {
     font-size: 35px;
-    font-weight: 300;
+    font-weight: 400;
 }
+
+
+/* Numbers */
 
 .number {
     font-size: 36px;
     font-weight: 400;
 }
 
-/* Card Bottom */
+
+/* ========================================
+   15. CARD BOTTOM
+======================================== */
+
 .stat-bottom h2 {
-    font-size: 17px;
-    font-weight: 400;
+    font-size: 14px;
+
+    font-weight: 500;
+
     margin-bottom: 5px;
 }
 
 .stat-bottom p {
     font-size: 14px;
+
+    font-weight: 400;
+
     line-height: 1.5;
-    color: rgba(255, 255, 255, 0.7);
+
+    color: var(--text-muted);
 }
 
-/* Footer */
+
+/* ========================================
+   16. FOOTER
+======================================== */
+
 .footer {
-    min-height: 73px;
+    min-height: var(--footer-height);
+
     padding: 20px 48px;
 
     display: flex;
-    justify-content: space-between;
-    align-items: center;
 
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    align-items: center;
+    justify-content: space-between;
+
+    border-top: 1px solid var(--border-color);
+
     font-size: 14px;
+    font-weight: 400;
 }
 
-/* Tablet */
+
+/* ========================================
+   17. TABLET RESPONSIVE
+======================================== */
+
 @media (max-width: 900px) {
 
     .main-container {
@@ -236,26 +418,48 @@ body {
         min-height: 340px;
     }
 
+    .hero-content {
+        max-width: 550px;
+    }
+
     .stats {
         min-height: 650px;
     }
 
+    .navigation {
+        width: 40%;
+    }
+
 }
 
-/* Mobile */
+
+/* ========================================
+   18. MOBILE RESPONSIVE
+======================================== */
+
 @media (max-width: 600px) {
+
+    /* Header */
 
     .header {
         height: 72px;
+
         padding: 0 24px;
     }
+
+
+    /* Main Layout */
 
     .main-container {
         display: block;
     }
 
+
+    /* Hero */
+
     .hero {
         min-height: 340px;
+
         padding: 32px 24px;
     }
 
@@ -264,26 +468,34 @@ body {
     }
 
     .hero h1 {
-        font-size: 43px;
+        font-size: clamp(36px, 10vw, 43px);
+
         line-height: 1.1;
+
         margin-bottom: 24px;
     }
 
     .hero p {
-        font-size: 16px;
+        font-size: 17px;
+
         line-height: 1.55;
     }
 
-    /* Mobile Stats */
+
+    /* Statistics */
+
     .stats {
         display: grid;
+
         grid-template-columns: 1fr;
         grid-template-rows: repeat(4, 330px);
+
         min-height: auto;
     }
 
     .stat-card {
         padding: 26px 24px;
+
         border-left: none;
     }
 
@@ -291,11 +503,16 @@ body {
         font-size: 36px;
     }
 
-    /* Mobile Navigation */
+
+    /* Navigation */
+
     .navigation {
         width: 100%;
+
         height: 342px;
+
         top: 72px;
+
         gap: 12px;
     }
 
@@ -307,13 +524,37 @@ body {
         right: 24px;
     }
 
+
     /* Footer */
+
     .footer {
         padding: 22px 24px;
+
         flex-direction: column;
+
         align-items: flex-start;
+
         gap: 8px;
+
         line-height: 1.5;
+    }
+
+}
+
+
+/* ========================================
+   19. REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
     }
 
 }
