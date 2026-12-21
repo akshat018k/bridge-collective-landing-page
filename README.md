@@ -118,7 +118,7 @@ To run this project locally:
 **1. Clone the repository**
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/akshat018k/bridge-collective-landing-page.git
 ```
 
 **2. Navigate to the project folder**
